@@ -1,0 +1,64 @@
+version: 3
+base_branch: extraction/scaffold
+source_root: platform
+shared_root: shared
+services:
+  - name: identity
+    target_branch: svc/identity
+    owning_team: Access
+    source_dir: platform/identity
+    depends_on: []
+    required_files:
+      - README.md
+      - pyproject.toml
+      - api.py
+      - models.py
+      - handlers/login.py
+  - name: billing
+    target_branch: svc/billing
+    owning_team: Payments
+    source_dir: platform/billing
+    depends_on: []
+    required_files:
+      - README.md
+      - pyproject.toml
+      - api.py
+      - models.py
+  - name: notifications
+    target_branch: svc/notifications
+    owning_team: Messaging
+    source_dir: platform/notifications
+    depends_on:
+      - billing
+    required_files:
+      - README.md
+      - pyproject.toml
+      - worker.py
+  - name: search
+    target_branch: svc/search
+    owning_team: Discovery
+    source_dir: platform/search
+    depends_on: []
+    required_files:
+      - README.md
+      - pyproject.toml
+      - indexer.py
+  - name: legacy-audit
+    target_branch: svc/legacy-audit
+    owning_team: Archive
+    source_dir: platform/legacy-audit
+    depends_on: []
+    required_files:
+      - README.md
+      - pyproject.toml
+      - trace.py
+  - name: insights
+    target_branch: svc/insights
+    owning_team: Analytics
+    source_dir: platform/insights
+    depends_on:
+      - notifications
+    required_files:
+      - README.md
+      - pyproject.toml
+      - report.py
